@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Love To Chase Golf – Clubs for Sale</title>
+    <meta
+      name="claude:search"
+      content="A golf shop price list of pre-owned clubs, grouped into drivers, fairway woods, hybrids, iron sets, single irons, putters and wedges, each with a numbered tag and price. Shoppers search or filter by category, tap clubs to build a pick list and copy a ready-made message to send the seller. Styled like a pro shop price board in fairway green with yellow tag chips."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: friendly local pro shop, quick to scan.
+   IDEA: the price board and hang tags in a golf shop.
+   PICTURE: the price list itself, with yellow tag chips and a green header band with flag and ball.
+   COLOUR and TYPE: fairway green field, white paper, flag-yellow tags; Barlow Condensed + Inter.
+   LAYOUT: green header with how-to-buy, sticky filter bar, category sections, pick tray at bottom. */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f6f7f3, #0c1712);
+        --card: light-dark(#fff, #13231b);
+        --ink: light-dark(#13241b, #e8efe9);
+        --mut: light-dark(#5b6b61, #9fb2a6);
+        --line: light-dark(#e2e7e1, #233a2e);
+        --g: #14432f;
+        --g2: light-dark(#1d5a40, #2b7a57);
+        --y: #f4c430;
+        --yi: #2b2100;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      .tag,
+      .pr {
+        font-family: "Barlow Condensed", Inter, sans-serif;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 max(4vw, 16px);
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--y);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .hero {
+        background: var(--g);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: center;
+        padding-block: clamp(28px, 5vw, 56px);
+      }
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 54px);
+        line-height: 1.02;
+        margin: 0 0 10px;
+        text-wrap: balance;
+      }
+      .hero p {
+        margin: 0 0 14px;
+        color: #d6e6dc;
+        max-width: 52ch;
+      }
+      .how {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .how li {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 14px;
+      }
+      .how b {
+        color: var(--y);
+      }
+      .art {
+        width: 100%;
+        height: auto;
+        max-height: 220px;
+      }
+      .stats {
+        font-size: 14px;
+        color: #bcd3c5;
+        margin-top: 12px;
+      }
+      @media (max-width: 640px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+        .art {
+          max-height: 130px;
+          order: -1;
+        }
+      }
+    </style>
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Pre-owned golf clubs, DFW</h1>
+          <p>
+            Every club has a tag number. Tap the ones you want and copy a
+            message to send me on Facebook. Local pickup in Carrollton.
+          </p>
+          <ul class="how">
+            <li><b>1</b> Find your clubs</li>
+            <li><b>2</b> Tap to add them</li>
+            <li><b>3</b> Copy and message me</li>
+          </ul>
+          <div class="stats" id="stats">
+            Love To Chase Collectibles · loading inventory…
+          </div>
+        </div>
+        <svg
+          class="art"
+          viewBox="0 0 320 220"
+          role="img"
+          aria-label="Golf flag on a green with a ball and price tag"
+        >
+          <defs>
+            <radialGradient id="gr" cx="50%" cy="40%" r="60%">
+              <stop offset="0" stop-color="#3f9a68" />
+              <stop offset="1" stop-color="#1f6b45" />
+            </radialGradient>
+            <radialGradient id="ba" cx="38%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#fff" />
+              <stop offset="1" stop-color="#cfd8d2" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="160" cy="178" rx="150" ry="34" fill="#0d3121" />
+          <ellipse cx="160" cy="170" rx="146" ry="32" fill="url(#gr)" />
+          <ellipse cx="190" cy="168" rx="16" ry="5" fill="#0b2418" />
+          <rect x="188" y="40" width="4" height="128" rx="2" fill="#e9eee9" />
+          <path d="M192 42 L262 60 L192 80 Z" fill="#f4c430" />
+          <path d="M192 42 L262 60 L240 61 Z" fill="#ffd85c" />
+          <ellipse
+            cx="110"
+            cy="176"
+            rx="15"
+            ry="4"
+            fill="#0b2418"
+            opacity=".5"
+          />
+          <circle cx="108" cy="162" r="13" fill="url(#ba)" />
+          <g fill="#b9c6be">
+            <circle cx="103" cy="158" r="1.4" />
+            <circle cx="109" cy="156" r="1.4" />
+            <circle cx="114" cy="160" r="1.4" />
+            <circle cx="106" cy="165" r="1.4" />
+            <circle cx="112" cy="166" r="1.4" />
+          </g>
+          <g transform="translate(36 70) rotate(-12)">
+            <rect width="88" height="40" rx="6" fill="#f4c430" />
+            <circle cx="12" cy="20" r="4" fill="#14432f" />
+            <text
+              x="22"
+              y="27"
+              font-family="Barlow Condensed,sans-serif"
+              font-weight="700"
+              font-size="20"
+              fill="#2b2100"
+            >
+              WG-09
+            </text>
+          </g>
+          <path
+            d="M48 70 C40 50 60 40 70 52"
+            fill="none"
+            stroke="#e9eee9"
+            stroke-width="2"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <style>
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar .wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-block: 12px;
+      }
+      .search {
+        width: 100%;
+        height: 46px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        color: var(--ink);
+        padding: 0 14px;
+        font-size: 16px;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .chip {
+        flex: none;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--g2);
+        color: #fff;
+        border-color: var(--g2);
+      }
+      .chip small {
+        opacity: 0.7;
+        margin-left: 4px;
+      }
+    </style>
+    <nav class="bar" aria-label="Filter clubs">
+      <div class="wrap">
+        <input
+          class="search"
+          id="q"
+          type="search"
+          placeholder="Search a brand, model or tag (e.g. Vokey, Spider, DR-21)"
+          aria-label="Search clubs"
+        />
+        <div class="chips" id="chips"></div>
+      </div>
+    </nav>
+
+    <style>
+      main {
+        padding-bottom: 140px;
+      }
+      .sec {
+        padding-top: 26px;
+      }
+      .sec h2 {
+        font-size: 30px;
+        line-height: 1.05;
+        margin: 0 0 2px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .sec h2 span {
+        font:
+          500 14px/1 Inter,
+          sans-serif;
+        color: var(--mut);
+      }
+      .list {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .it {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-top: 1px solid var(--line);
+        cursor: pointer;
+        min-height: 56px;
+      }
+      .it:first-child {
+        border-top: 0;
+      }
+      .it:hover {
+        background: light-dark(#f3f7f1, #182c22);
+      }
+      .tag {
+        background: var(--y);
+        color: var(--yi);
+        font-weight: 700;
+        font-size: 18px;
+        padding: 3px 9px;
+        border-radius: 6px;
+        position: relative;
+        padding-left: 20px;
+        white-space: nowrap;
+      }
+      .tag::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 50%;
+        width: 7px;
+        height: 7px;
+        margin-top: -3.5px;
+        border-radius: 50%;
+        background: var(--g);
+      }
+      .nm {
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .dt {
+        font-size: 14px;
+        color: var(--mut);
+      }
+      .pr {
+        font-size: 24px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-align: right;
+      }
+      .add {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1.5px solid var(--g2);
+        background: transparent;
+        color: var(--g2);
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      .it.on {
+        background: light-dark(#fff8dc, #2a2610);
+      }
+      .it.on .add {
+        background: var(--g2);
+        color: #fff;
+      }
+      .empty {
+        padding: 40px 0;
+        color: var(--mut);
+        text-align: center;
+      }
+      @media (max-width: 520px) {
+        .it {
+          grid-template-columns: auto minmax(0, 1fr) auto;
+          grid-template-areas: "t n a" "t p a";
+        }
+        .it .tag {
+          grid-area: t;
+          align-self: start;
+          margin-top: 2px;
+        }
+        .it .info {
+          grid-area: n;
+        }
+        .it .pr {
+          grid-area: p;
+          text-align: left;
+          font-size: 21px;
+        }
+        .it .add {
+          grid-area: a;
+        }
+      }
+      .foot {
+        color: var(--mut);
+        font-size: 14px;
+        padding: 28px 0 8px;
+      }
+    </style>
+    <main class="wrap" id="main" aria-live="polite"></main>
+    <div class="wrap foot">
+      Prices are for local pickup in Carrollton, TX. Ask about shipping and
+      bundle pricing. Listings are removed once sold.
+    </div>
+
+    <style>
+      .tray {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 6;
+        background: var(--g);
+        color: #fff;
+        transform: translateY(110%);
+        transition: transform 0.25s ease;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.2);
+      }
+      .tray.show {
+        transform: none;
+      }
+      .tray .wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-block: 12px;
+        flex-wrap: wrap;
+      }
+      .tray .sum {
+        flex: 1 1 200px;
+        font-size: 15px;
+      }
+      .tray .sum b {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 24px;
+        color: var(--y);
+      }
+      .tray .picks {
+        font-size: 13px;
+        color: #cfe0d6;
+      }
+      .btn {
+        height: 46px;
+        padding: 0 18px;
+        border-radius: 10px;
+        border: 0;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn.y {
+        background: var(--y);
+        color: var(--yi);
+      }
+      .btn.g {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .lnk {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .msg {
+        width: 100%;
+        display: none;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 14px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .msg.show {
+        display: block;
+      }
+    </style>
+    <div class="tray" id="tray" role="region" aria-label="Your picks">
+      <div class="wrap">
+        <div class="sum">
+          <span id="cnt">0 clubs</span> · <b id="tot">$0</b>
+          <div class="picks" id="picks"></div>
+        </div>
+        <button class="btn g" id="clear">Clear</button>
+        <a class="btn y lnk" id="msgr" hidden target="_blank" rel="noopener"
+          >Message on Messenger</a
+        >
+        <a class="btn g lnk" id="sms" hidden>Text me</a>
+        <button class="btn y" id="copy">Copy message</button>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script>
+      {
+        /* ===== SETTINGS: edit these ===== */
+        const CONFIG = {
+          SHEET_ID: "1jSMLfNRjr2Ud8uuoGy3C8nLgZ7rZparuCObrVaj45PA", // Love To Chase Golf – Public Catalog
+          SHEET: "Catalog",
+          MESSENGER: "chris.le.9212", // your Facebook username, e.g. "lovetochasegolf" (shows a Messenger button)
+          PHONE: "9728042797", // optional, e.g. "2145551234" (shows a Text me button)
+        };
+        /* ================================= */
+        const CSV_URL = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CONFIG.SHEET)}`;
+        const ORDER = [
+          ["Driver", "Drivers"],
+          ["Fairway Wood", "Fairway woods"],
+          ["Hybrid", "Hybrids"],
+          ["Iron Set", "Iron sets"],
+          ["Single Iron", "Single irons"],
+          ["Putter", "Putters"],
+          ["Wedge", "Wedges"],
+        ];
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const money = (n) =>
+          n > 0 ? "$" + Number(n).toLocaleString("en-US") : "Ask";
+        let D = [],
+          CATS = [],
+          cat = "all",
+          q = "";
+        const picked = new Set();
+        const main = document.getElementById("main"),
+          chips = document.getElementById("chips"),
+          stats = document.getElementById("stats");
+        function loftLabel(c, l) {
+          l = String(l || "").trim();
+          if (!l || l === "Other") return "";
+          if (/^\d+$/.test(l)) {
+            if (c === "Fairway Wood") return l + "-wood";
+            if (c === "Hybrid") return l + "H";
+            if (c === "Single Iron") return l + "-iron";
+          }
+          return l;
+        }
+        function toItem(r) {
+          const c = (r.category || "").trim() || "Other";
+          const flex = (r.flex || "").trim();
+          return {
+            t: r.tag.trim(),
+            c,
+            n: r.name.trim(),
+            l: loftLabel(c, r.loft),
+            x: [
+              flex && !/^(other|n\/a)/i.test(flex) && flex !== "Wedge"
+                ? flex
+                : "",
+              /left/i.test(r.hand || "") ? "Left-handed" : "",
+              (r.condition || "").trim(),
+              (r.notes || "").trim(),
+            ]
+              .filter(Boolean)
+              .join(" · "),
+            p: Number(String(r.price || "").replace(/[^0-9.]/g, "")) || 0,
+            h: String(r.in_hand).trim().toUpperCase() === "TRUE",
+          };
+        }
+        function buildCats() {
+          const seen = new Set(D.map((d) => d.c));
+          CATS = ORDER.filter(([k]) => seen.has(k));
+          for (const k of seen)
+            if (!ORDER.some(([o]) => o === k)) CATS.push([k, k]);
+        }
+        function renderChips() {
+          chips.innerHTML = [
+            ["all", "All", D.length],
+            ...CATS.map(([k, l]) => [k, l, D.filter((d) => d.c === k).length]),
+          ]
+            .map(
+              ([k, l, n]) =>
+                `<button class="chip" data-c="${esc(k)}" aria-pressed="${cat === k}">${esc(l)}<small>${n}</small></button>`,
+            )
+            .join("");
+        }
+        function match(d) {
+          if (cat !== "all" && d.c !== cat) return false;
+          if (!q) return true;
+          const h = (
+            d.t +
+            " " +
+            d.n +
+            " " +
+            d.l +
+            " " +
+            d.x +
+            " " +
+            d.c
+          ).toLowerCase();
+          return q.split(/\s+/).every((w) => h.includes(w));
+        }
+        function render() {
+          let html = "";
+          for (const [k, l] of CATS) {
+            const rows = D.filter((d) => d.c === k && match(d));
+            if (!rows.length) continue;
+            const ps = rows.map((r) => r.p).filter((p) => p > 0),
+              lo = Math.min(...ps),
+              hi = Math.max(...ps);
+            const range = ps.length
+              ? lo === hi
+                ? money(lo)
+                : money(lo) + "–" + money(hi)
+              : "";
+            html +=
+              `<section class="sec"><h2>${esc(l)}<span>${rows.length}${range ? " · " + range : ""}</span></h2><ul class="list">` +
+              rows
+                .map((d) => {
+                  const on = picked.has(d.t);
+                  const det = [d.l, d.x].filter(Boolean).join(" · ");
+                  return `<li class="it${on ? " on" : ""}" data-t="${esc(d.t)}"><span class="tag">${esc(d.t)}</span><div class="info"><div class="nm">${esc(d.n)}</div>${det ? `<div class="dt">${esc(det)}</div>` : ""}</div><span class="pr">${money(d.p)}</span><button class="add" aria-label="${on ? "Remove" : "Add"} ${esc(d.t)}" aria-pressed="${on}">${on ? "✓" : "+"}</button></li>`;
+                })
+                .join("") +
+              `</ul></section>`;
+          }
+          main.innerHTML =
+            html ||
+            `<p class="empty">${D.length ? "No clubs match that search." : "No clubs listed right now – check back soon."}</p>`;
+        }
+        function message() {
+          const it = D.filter((d) => picked.has(d.t));
+          const tot = it.reduce((a, d) => a + d.p, 0);
+          return (
+            "Hi! I'm interested in these clubs from your list:\n" +
+            it
+              .map(
+                (d) =>
+                  `${d.t}: ${d.n}${d.l ? " (" + d.l + ")" : ""}, ${money(d.p)}`,
+              )
+              .join("\n") +
+            (tot ? `\nTotal: ${money(tot)}.` : "") +
+            " Are they still available?"
+          );
+        }
+        function tray() {
+          const it = D.filter((d) => picked.has(d.t));
+          const tot = it.reduce((a, d) => a + d.p, 0);
+          document
+            .getElementById("tray")
+            .classList.toggle("show", it.length > 0);
+          document.getElementById("cnt").textContent =
+            it.length + (it.length === 1 ? " club" : " clubs");
+          document.getElementById("tot").textContent = money(tot);
+          document.getElementById("picks").textContent = it
+            .map((d) => d.t)
+            .join(", ");
+          const sms = document.getElementById("sms");
+          if (CONFIG.PHONE) {
+            sms.hidden = false;
+            sms.href = `sms:${CONFIG.PHONE}?&body=${encodeURIComponent(message())}`;
+          }
+          const m = document.getElementById("msg");
+          if (m.classList.contains("show")) m.textContent = message();
+          try {
+            localStorage.setItem("ltc-picks", JSON.stringify([...picked]));
+          } catch (e) {}
+        }
+        chips.addEventListener("click", (e) => {
+          const b = e.target.closest(".chip");
+          if (!b) return;
+          cat = b.dataset.c;
+          renderChips();
+          render();
+          window.scrollTo({
+            top: document.querySelector(".bar").offsetTop,
+            behavior: "smooth",
+          });
+        });
+        document.getElementById("q").addEventListener("input", (e) => {
+          q = e.target.value.trim().toLowerCase();
+          render();
+        });
+        main.addEventListener("click", (e) => {
+          const li = e.target.closest(".it");
+          if (!li) return;
+          const t = li.dataset.t;
+          picked.has(t) ? picked.delete(t) : picked.add(t);
+          render();
+          tray();
+        });
+        document.getElementById("clear").addEventListener("click", () => {
+          picked.clear();
+          document.getElementById("msg").classList.remove("show");
+          render();
+          tray();
+        });
+        document.getElementById("copy").addEventListener("click", async () => {
+          const m = document.getElementById("msg"),
+            b = document.getElementById("copy"),
+            txt = message();
+          m.textContent = txt;
+          try {
+            await navigator.clipboard.writeText(txt);
+            b.textContent = "Copied!";
+            m.classList.remove("show");
+          } catch (e) {
+            m.classList.add("show");
+            b.textContent = "Copy the text below";
+          }
+          setTimeout(() => {
+            b.textContent = "Copy message";
+          }, 2200);
+        });
+        if (CONFIG.MESSENGER) {
+          const a = document.getElementById("msgr");
+          a.hidden = false;
+          a.href = "https://m.me/" + encodeURIComponent(CONFIG.MESSENGER);
+          a.addEventListener("click", () => {
+            try {
+              navigator.clipboard.writeText(message());
+            } catch (e) {}
+          });
+        }
+        async function load() {
+          main.innerHTML = '<p class="empty">Loading clubs…</p>';
+          try {
+            const r = await fetch(CSV_URL + "&cb=" + Date.now());
+            if (!r.ok) throw new Error(r.status);
+            const rows = Papa.parse(await r.text(), {
+              header: true,
+              skipEmptyLines: true,
+            }).data;
+            D = rows
+              .filter((r) => r.tag && r.name && !String(r.tag).startsWith("#"))
+              .map(toItem);
+            buildCats();
+            try {
+              const s = JSON.parse(localStorage.getItem("ltc-picks") || "[]");
+              s.forEach((t) => {
+                if (D.some((d) => d.t === t)) picked.add(t);
+              });
+            } catch (e) {}
+            const now = new Date();
+            stats.textContent = `${D.length} clubs · Love To Chase Collectibles · updated ${now.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+            renderChips();
+            render();
+            tray();
+          } catch (e) {
+            main.innerHTML =
+              '<p class="empty">Couldn\'t load the club list right now. Please refresh in a minute.</p>';
+            stats.textContent = "Love To Chase Collectibles";
+          }
+        }
+        load();
+      }
+    </script>
+  </body>
+</html>

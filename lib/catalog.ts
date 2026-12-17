@@ -7,7 +7,10 @@ export const CONFIG = {
 };
 /* ================================= */
 
-// Photos stored in the repo live in public/photos, named TAG-1.jpg, TAG-2.jpg …
+import PHOTO_FOLDERS from "./photo-folders.json";
+
+// Photos stored in the repo live in public/photos/<club folder>/, named TAG-1.jpg, TAG-2.jpg …
+// `npm run photos` builds them from photos-src/ and writes photo-folders.json.
 const PHOTO_DIR = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/photos/`;
 
 export const CSV_URL = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CONFIG.SHEET)}`;
@@ -92,13 +95,18 @@ function loftLabel(category: string, loft?: string) {
   return l;
 }
 
-/** Photos cell: a count n → repo photos TAG-1…TAG-n, or comma-separated full URLs. */
+/**
+ * Photos cell: comma-separated full URLs, or a count n → the club's repo photos TAG-1…TAG-n.
+ * Left blank, every photo in the club's folder is shown.
+ */
 function photoList(tag: string, value?: string) {
   const v = String(value ?? "").trim();
-  if (!v || v.startsWith("#")) return [];
   if (/https?:\/\//i.test(v)) return v.split(/[\s,]+/).filter((u) => /^https?:\/\//i.test(u));
-  const n = Math.min(parseInt(v, 10) || 0, 12);
-  return Array.from({ length: n }, (_, i) => `${PHOTO_DIR}${tag}-${i + 1}.jpg`);
+  const entry = (PHOTO_FOLDERS as Record<string, { folder: string; count: number }>)[tag];
+  if (!entry) return [];
+  const n = Math.min(v && !v.startsWith("#") ? parseInt(v, 10) || 0 : entry.count, 12);
+  const dir = `${PHOTO_DIR}${encodeURIComponent(entry.folder)}/`;
+  return Array.from({ length: n }, (_, i) => `${dir}${tag}-${i + 1}.jpg`);
 }
 
 export function toClub(r: CatalogRow): Club {

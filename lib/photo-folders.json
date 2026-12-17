@@ -1,0 +1,218 @@
+{
+  "DR-01": {
+    "folder": "DR-01 - Callaway - Quantum Max - Driver",
+    "count": 4
+  },
+  "DR-02": {
+    "folder": "DR-02 - Callaway - EPIC Max LS - Driver",
+    "count": 5
+  },
+  "DR-03": {
+    "folder": "DR-03 - Callaway - 2015 Great Big Bertha - Driver",
+    "count": 6
+  },
+  "DR-04": {
+    "folder": "DR-04 - Callaway - FT Optiforce 440 - Driver",
+    "count": 5
+  },
+  "DR-05": {
+    "folder": "DR-05 - Callaway - Paradym X - Driver",
+    "count": 4
+  },
+  "DR-06": {
+    "folder": "DR-06 - Callaway - Rogue Star - Driver",
+    "count": 5
+  },
+  "DR-07": {
+    "folder": "DR-07 - Callaway - Epic Flash - Driver",
+    "count": 5
+  },
+  "DR-09": {
+    "folder": "DR-09 - TaylorMade - Qi35 - Driver",
+    "count": 5
+  },
+  "DR-10": {
+    "folder": "DR-10 - TaylorMade - RocketBallz Stage 2 - Driver",
+    "count": 3
+  },
+  "DR-11": {
+    "folder": "DR-11 - TaylorMade - M2 - Driver",
+    "count": 5
+  },
+  "DR-13": {
+    "folder": "DR-13 - TaylorMade - Sim2 Max - Driver",
+    "count": 4
+  },
+  "DR-14": {
+    "folder": "DR-14 - TaylorMade - Sim MAX - Driver",
+    "count": 5
+  },
+  "DR-16": {
+    "folder": "DR-16 - TaylorMade - RocketBallz - Driver",
+    "count": 5
+  },
+  "DR-17": {
+    "folder": "DR-17 - TaylorMade - BRNR Copper Mini - Driver",
+    "count": 5
+  },
+  "DR-18": {
+    "folder": "DR-18 - Titleist - GTS2 - Driver",
+    "count": 6
+  },
+  "DR-19": {
+    "folder": "DR-19 - Titleist - 915 D2 - Driver",
+    "count": 3
+  },
+  "DR-20": {
+    "folder": "DR-20 - Ping - G400 - Driver",
+    "count": 5
+  },
+  "DR-22": {
+    "folder": "DR-22 - Vice - Limited Edition USA Driver - Driver",
+    "count": 6
+  },
+  "FW-01": {
+    "folder": "FW-01 - Callaway - Quantum Max - Fairway Wood",
+    "count": 5
+  },
+  "FW-02": {
+    "folder": "FW-02 - Callaway - Mavrick - Fairway Wood",
+    "count": 5
+  },
+  "FW-06": {
+    "folder": "FW-06 - Ping - G440 MAX - Fairway Wood",
+    "count": 5
+  },
+  "FW-07": {
+    "folder": "FW-07 - Ping - G400 - Fairway Wood",
+    "count": 5
+  },
+  "FW-08": {
+    "folder": "FW-08 - XXIO - 14 - Fairway Wood",
+    "count": 5
+  },
+  "HY-01": {
+    "folder": "HY-01 - Callaway - Quantum Max - Hybrid",
+    "count": 4
+  },
+  "HY-04": {
+    "folder": "HY-04 - TaylorMade - SIM2 - Hybrid",
+    "count": 4
+  },
+  "HY-06": {
+    "folder": "HY-06 - Titleist - GT2 - Hybrid",
+    "count": 5
+  },
+  "HY-07": {
+    "folder": "HY-07 - XXIO - 12 - Hybrid",
+    "count": 4
+  },
+  "IR-01": {
+    "folder": "IR-01 - Srixon - ZX4 MK II - Iron Set",
+    "count": 4
+  },
+  "IR-03": {
+    "folder": "IR-03 - PXG - 0211 XCOR2 - Iron Set",
+    "count": 5
+  },
+  "PT-01": {
+    "folder": "PT-01 - Scotty Cameron - Phantom X 9.5 - Putter",
+    "count": 4
+  },
+  "PT-02": {
+    "folder": "PT-02 - Scotty Cameron - Futura 7M - Putter",
+    "count": 4
+  },
+  "PT-03": {
+    "folder": "PT-03 - TaylorMade - Spider Tour X X1 - Putter",
+    "count": 4
+  },
+  "PT-04": {
+    "folder": "PT-04 - TaylorMade - Spider GT Rollback Putter Black - Putter",
+    "count": 4
+  },
+  "PT-05": {
+    "folder": "PT-05 - TaylorMade - TP Hydroblast Bandon 1 - Putter",
+    "count": 4
+  },
+  "PT-08": {
+    "folder": "PT-08 - Odyssey - Giraffe Beam 1 - Putter",
+    "count": 4
+  },
+  "PT-09": {
+    "folder": "PT-09 - Odyssey - Jailbird S2S TriHot Center Shafted - Putter",
+    "count": 4
+  },
+  "PT-10": {
+    "folder": "PT-10 - Odyssey - Ai-ONE Square 2 Square DW - Putter",
+    "count": 4
+  },
+  "PT-11": {
+    "folder": "PT-11 - Odyssey - White Hot Pro #1 - Putter",
+    "count": 4
+  },
+  "PT-12": {
+    "folder": "PT-12 - Odyssey - White Hot Pro #7 - Putter",
+    "count": 3
+  },
+  "PT-14": {
+    "folder": "PT-14 - Bettinardi - BB-28 Armlock - Putter",
+    "count": 4
+  },
+  "PT-17": {
+    "folder": "PT-17 - Mizuno - Mcraft - Putter",
+    "count": 4
+  },
+  "PT-18": {
+    "folder": "PT-18 - Pyramid - Aztec - AZ1 - Putter",
+    "count": 4
+  },
+  "PT-20": {
+    "folder": "PT-20 - BGT - Paradox Mallet - Putter",
+    "count": 5
+  },
+  "PT-21": {
+    "folder": "PT-21 - Showhand Golf - Joker X Tiber 7-30 Putter - Putter",
+    "count": 5
+  },
+  "SI-01": {
+    "folder": "SI-01 - Tommy Armour - 845 V-31 Blade - Single Iron",
+    "count": 5
+  },
+  "SI-03": {
+    "folder": "SI-03 - Nike - SQ Sumo - Single Iron",
+    "count": 5
+  },
+  "UT-01": {
+    "folder": "UT-01 - Tour Edge - Exotics EXS Ti-Utility - Utility Iron",
+    "count": 6
+  },
+  "UT-02": {
+    "folder": "UT-02 - Tour Edge - Exotics CBX Iron-Wood Black - Utility Iron",
+    "count": 6
+  },
+  "UT-03": {
+    "folder": "UT-03 - Srixon - ZX Mainframe Utility - Utility Iron",
+    "count": 6
+  },
+  "UT-04": {
+    "folder": "UT-04 - Cobra - King Forged Tec Copper - Utility Iron",
+    "count": 5
+  },
+  "UT-05": {
+    "folder": "UT-05 - Nike - Vapor Pro Combo - Utility Iron",
+    "count": 6
+  },
+  "WG-11": {
+    "folder": "WG-11 - Titleist - Vokey SM10 Tour Chrome - Wedge",
+    "count": 4
+  },
+  "WG-14": {
+    "folder": "WG-14 - Titleist - Vokey SM11 Tour Chrome - Wedge",
+    "count": 5
+  },
+  "WG-29": {
+    "folder": "WG-29 - Honma - Tour World - Wedge",
+    "count": 4
+  }
+}

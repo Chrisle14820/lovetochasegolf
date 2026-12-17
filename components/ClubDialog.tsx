@@ -19,8 +19,6 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
     const d = dlg.current;
     if (!d) return;
     if (club) {
-      if (car.current) car.current.scrollLeft = 0;
-      setIndex(0);
       if (!d.open) {
         try {
           d.showModal();
@@ -28,6 +26,10 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
           d.setAttribute("open", "");
         }
       }
+      // Reset to the first photo only once the dialog is visible: while it is closed the
+      // carousel has no layout, so the browser ignores scrollLeft and keeps the old position.
+      if (car.current) car.current.scrollLeft = 0;
+      setIndex(0);
     } else if (d.open) d.close();
   }, [club]);
 

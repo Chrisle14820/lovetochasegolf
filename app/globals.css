@@ -85,7 +85,7 @@ main{padding-bottom:140px}
 .card:hover{box-shadow:0 6px 20px rgba(10,40,25,.14);transform:translateY(-2px)}
 .card.on{border-color:var(--g2);box-shadow:0 0 0 2px var(--g2)}
 .card-img{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;border-radius:6px;overflow:hidden;background:#fff;cursor:pointer}
-.card-img img{width:100%;height:100%;object-fit:contain;display:block}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block}
 .card-ph{width:100%;height:100%;display:grid;place-content:center;justify-items:center;gap:6px;color:#8a9a90;background:light-dark(#f1f4ef,#1b3027)}
 .card-ph svg{width:40px;height:40px;opacity:.5}
 .card-ph small{font-size:12px}
@@ -128,12 +128,13 @@ dialog.notice::backdrop{background:rgba(6,20,14,.6)}
 .notice .btn.g{color:var(--ink);border-color:var(--line)}
 
 /* Club detail dialog */
-dialog.dlg{border:0;padding:0;width:min(560px,100vw);max-height:100dvh;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+/* Photos are 3:4 portrait: size the dialog so a full-height photo plus the details (~230px) fit on screen. */
+dialog.dlg{border:0;padding:0;width:min(560px,100vw,max(320px,(100dvh - 230px)*.75));max-height:100dvh;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.dlg::backdrop{background:rgba(6,20,14,.6)}
 @media(max-width:600px){dialog.dlg{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0}}
 .dlg .x{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
 .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#0d1a14;scrollbar-width:none}
-.car img{flex:0 0 100%;width:100%;aspect-ratio:1/1;object-fit:contain;scroll-snap-align:center;min-width:0}
+.car img{flex:0 0 100%;width:100%;aspect-ratio:3/4;max-height:calc(100dvh - 230px);object-fit:cover;scroll-snap-align:center;min-width:0}
 .car .none{flex:0 0 100%;aspect-ratio:16/9;display:grid;place-items:center;color:#9fb2a6;font-size:15px}
 .carw{position:relative}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#13241b;font-size:20px;cursor:pointer}

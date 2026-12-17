@@ -18,10 +18,19 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
 
   return (
     <li className={`card${picked ? " on" : ""}`}>
-      <button className="card-img" onClick={() => onOpen(c.tag)} aria-label={`View ${c.tag} ${c.name}`}>
+      <button
+        className="card-img"
+        onClick={() => onOpen(c.tag)}
+        aria-label={`View ${c.tag} ${c.name}`}
+      >
         {src && !failed ? (
           // eslint-disable-next-line @next/next/no-img-element -- static export; photos come from the repo or postimg
-          <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} />
+          <img
+            src={src}
+            alt=""
+            loading="lazy"
+            onError={() => setFailed(true)}
+          />
         ) : (
           <span className="card-ph">
             <BallIcon />
@@ -29,7 +38,9 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
           </span>
         )}
         <span className="tag sm card-tag">{c.tag}</span>
-        {c.photos.length > 1 && <span className="card-count">{c.photos.length} photos</span>}
+        {c.photos.length > 1 && (
+          <span className="card-count">{c.photos.length} photos</span>
+        )}
       </button>
 
       <div className="card-body" onClick={() => onOpen(c.tag)}>
@@ -39,12 +50,18 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
       </div>
 
       <div className="card-price">
-        {c.condition && <span className={`badge${mint ? " mint" : ""}`}>{c.condition}</span>}
+        {c.condition && (
+          <span className={`badge${mint ? " mint" : ""}`}>{c.condition}</span>
+        )}
         <span className="pr">{money(c.price)}</span>
         <span className="card-note">Local pickup · Ask about shipping</span>
       </div>
 
-      <button className="card-add" aria-pressed={picked} onClick={() => onToggle(c.tag)}>
+      <button
+        className="card-add"
+        aria-pressed={picked}
+        onClick={() => onToggle(c.tag)}
+      >
         {picked ? "✓ In my picks" : "+ Add to picks"}
       </button>
     </li>

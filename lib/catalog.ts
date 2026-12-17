@@ -1,0 +1,155 @@
+/* ===== SETTINGS: edit these ===== */
+export const CONFIG = {
+  SHEET_ID: "1jSMLfNRjr2Ud8uuoGy3C8nLgZ7rZparuCObrVaj45PA", // Love To Chase Golf – Public Catalog
+  SHEET: "Catalog",
+  MESSENGER: "chris.le.9212", // Facebook username (shows a Messenger button); "" to hide
+  PHONE: "9728042797", // shows a Text me button; "" to hide
+};
+/* ================================= */
+
+// Photos stored in the repo live in public/photos, named TAG-1.jpg, TAG-2.jpg …
+const PHOTO_DIR = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/photos/`;
+
+export const CSV_URL = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CONFIG.SHEET)}`;
+
+export const ORDER: [string, string][] = [
+  ["Driver", "Drivers"],
+  ["Fairway Wood", "Fairway woods"],
+  ["Hybrid", "Hybrids"],
+  ["Iron Set", "Iron sets"],
+  ["Single Iron", "Single irons"],
+  ["Putter", "Putters"],
+  ["Wedge", "Wedges"],
+];
+
+/** One row of the Catalog sheet, as the CSV headers name it. */
+export type CatalogRow = {
+  tag?: string;
+  name?: string;
+  category?: string;
+  loft?: string;
+  flex?: string;
+  hand?: string;
+  condition?: string;
+  notes?: string;
+  price?: string;
+  in_hand?: string;
+  photos?: string;
+};
+
+export type Club = {
+  tag: string;
+  category: string;
+  name: string;
+  loft: string;
+  details: string;
+  /** Card fields: brand and model split from the name, plus the specs line pieces. */
+  brand: string;
+  model: string;
+  specs: string;
+  condition: string;
+  price: number;
+  photos: string[];
+  inHand: boolean;
+};
+
+// Brands as they should display, with patterns that catch common misspellings in the sheet.
+const BRANDS: [RegExp, string][] = [
+  [/^scotty cameron\b/i, "Scotty Cameron"],
+  [/^tour edge\b/i, "Tour Edge"],
+  [/^tommy arm(ou?r)\b/i, "Tommy Armour"],
+  [/^ray cook\b/i, "Ray Cook"],
+  [/^harry taylor\b/i, "Harry Taylor"],
+  [/^tayl?or ?made\b/i, "TaylorMade"],
+  [/^macgregor\b/i, "MacGregor"],
+  [/^inzone\b/i, "InZone"],
+  [/^(xxio|pxg|bgt|tzt)\b/i, ""], // all-caps brands: keep as written, upper-cased
+];
+
+/** "LH TaylorMade Spider Tour X" → { brand: "TaylorMade", model: "Spider Tour X" }. */
+export function splitName(name: string) {
+  const n = name.replace(/^LH\s+/i, "").trim();
+  const vice = n.match(/^(.*?)\bVice Golf\b\s*(.*)$/i); // "Limited Edition USA Vice Golf Driver"
+  if (vice) return { brand: "Vice Golf", model: `${vice[1]}${vice[2]}`.trim() || n };
+  for (const [re, label] of BRANDS) {
+    const m = n.match(re);
+    if (m) return { brand: label || m[0].toUpperCase(), model: n.slice(m[0].length).trim() || n };
+  }
+  const [first, ...rest] = n.split(/\s+/);
+  return { brand: first.charAt(0).toUpperCase() + first.slice(1), model: rest.join(" ") || n };
+}
+
+export const money = (n: number) => (n > 0 ? "$" + n.toLocaleString("en-US") : "Ask");
+
+function loftLabel(category: string, loft?: string) {
+  const l = String(loft ?? "").trim();
+  if (!l || l === "Other") return "";
+  if (/^\d+$/.test(l)) {
+    if (category === "Fairway Wood") return l + "-wood";
+    if (category === "Hybrid") return l + "H";
+    if (category === "Single Iron") return l + "-iron";
+  }
+  return l;
+}
+
+/** Photos cell: a count n → repo photos TAG-1…TAG-n, or comma-separated full URLs. */
+function photoList(tag: string, value?: string) {
+  const v = String(value ?? "").trim();
+  if (!v || v.startsWith("#")) return [];
+  if (/https?:\/\//i.test(v)) return v.split(/[\s,]+/).filter((u) => /^https?:\/\//i.test(u));
+  const n = Math.min(parseInt(v, 10) || 0, 12);
+  return Array.from({ length: n }, (_, i) => `${PHOTO_DIR}${tag}-${i + 1}.jpg`);
+}
+
+export function toClub(r: CatalogRow): Club {
+  const tag = String(r.tag).trim();
+  const category = (r.category ?? "").trim() || "Other";
+  const rawFlex = (r.flex ?? "").trim();
+  const flex = rawFlex && !/^(other|n\/a)/i.test(rawFlex) && rawFlex !== "Wedge" ? rawFlex : "";
+  const name = String(r.name).trim();
+  const loft = loftLabel(category, r.loft);
+  const left = /left/i.test(r.hand ?? "") || /^LH\s/i.test(name);
+  const hand = left ? "Left Handed" : /right/i.test(r.hand ?? "") ? "Right Handed" : "";
+  const condition = (r.condition ?? "").trim();
+  const notes = (r.notes ?? "").trim();
+  return {
+    tag,
+    category,
+    name,
+    loft,
+    details: [flex, left ? "Left-handed" : "", condition, notes].filter(Boolean).join(" · "),
+    ...splitName(name),
+    specs: [hand, loft, flex, notes].filter(Boolean).join(" • "),
+    condition,
+    price: Number(String(r.price ?? "").replace(/[^0-9.]/g, "")) || 0,
+    photos: photoList(tag, r.photos),
+    inHand: String(r.in_hand).trim().toUpperCase() === "TRUE",
+  };
+}
+
+/** Categories present in the data: the standard ones in shop order, then any others. */
+export function buildCategories(clubs: Club[]): [string, string][] {
+  const seen = new Set(clubs.map((c) => c.category));
+  const cats = ORDER.filter(([k]) => seen.has(k));
+  for (const k of seen) if (!ORDER.some(([o]) => o === k)) cats.push([k, k]);
+  return cats;
+}
+
+export function matches(c: Club, category: string, query: string) {
+  if (category !== "all" && c.category !== category) return false;
+  if (!query) return true;
+  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category}`.toLowerCase();
+  return query.split(/\s+/).every((w) => hay.includes(w));
+}
+
+export const detailLine = (c: Club) => [c.loft, c.details].filter(Boolean).join(" · ");
+
+export function pickMessage(items: Club[]) {
+  const total = items.reduce((a, c) => a + c.price, 0);
+  return (
+    "Hi! I'm interested in these clubs from your list:\n" +
+    items.map((c) => `${c.tag}: ${c.name}${c.loft ? " (" + c.loft + ")" : ""}, ${money(c.price)}`).join("\n") +
+    (total ? `\nTotal: ${money(total)}.` : "") +
+    " Are they still available?"
+  );
+}

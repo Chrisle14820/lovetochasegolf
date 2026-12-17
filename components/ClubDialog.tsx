@@ -1,0 +1,97 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { type Club, detailLine, money } from "@/lib/catalog";
+
+type Props = {
+  club: Club | null;
+  picked: boolean;
+  onToggle: (tag: string) => void;
+  onClose: () => void;
+};
+
+/** Club details with a swipeable photo carousel, shown in a native <dialog>. */
+export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
+  const dlg = useRef<HTMLDialogElement>(null);
+  const car = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const d = dlg.current;
+    if (!d) return;
+    if (club) {
+      if (car.current) car.current.scrollLeft = 0;
+      setIndex(0);
+      if (!d.open) {
+        try {
+          d.showModal();
+        } catch {
+          d.setAttribute("open", "");
+        }
+      }
+    } else if (d.open) d.close();
+  }, [club]);
+
+  const photos = club?.photos ?? [];
+  const many = photos.length > 1;
+
+  const step = (n: number) => {
+    const c = car.current;
+    if (c) c.scrollBy({ left: n * c.clientWidth, behavior: "smooth" });
+  };
+  const onScroll = () => {
+    const c = car.current;
+    if (c) setIndex(Math.round(c.scrollLeft / Math.max(c.clientWidth, 1)));
+  };
+
+  return (
+    <dialog
+      className="dlg"
+      ref={dlg}
+      aria-label="Club details"
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && dlg.current?.close()}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      }}
+    >
+      <button className="x" aria-label="Close" onClick={() => dlg.current?.close()}>
+        ×
+      </button>
+      <div className="carw">
+        <div className="car" ref={car} onScroll={onScroll}>
+          {photos.length ? (
+            photos.map((u, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- static export
+              <img key={u} src={u} alt={`${club?.name} photo ${i + 1}`} loading={i ? "lazy" : "eager"} />
+            ))
+          ) : (
+            <div className="none">Photos coming soon – message me for pictures</div>
+          )}
+        </div>
+        <button className="nav p" aria-label="Previous photo" hidden={!many} onClick={() => step(-1)}>
+          ‹
+        </button>
+        <button className="nav n" aria-label="Next photo" hidden={!many} onClick={() => step(1)}>
+          ›
+        </button>
+        <span className="cnt" hidden={!many}>
+          {index + 1} / {photos.length}
+        </span>
+      </div>
+      {club && (
+        <div className="dinfo">
+          <span className="tag">{club.tag}</span>
+          <h3>{club.name}</h3>
+          <div className="dt">{detailLine(club)}</div>
+          <div className="drow">
+            <span className="pr">{money(club.price)}</span>
+            <button className="btn y" onClick={() => onToggle(club.tag)}>
+              {picked ? "✓ In my picks" : "Add to my picks"}
+            </button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}

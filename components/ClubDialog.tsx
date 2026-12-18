@@ -84,6 +84,7 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
       {club && (
         <div className="dinfo">
           <span className="tag">{club.tag}</span>
+          {club.isNew && <span className="new-badge dlg-new">New</span>}
           <h3>{club.name}</h3>
           <div className="dt">{detailLine(club)}</div>
           <div className="drow">

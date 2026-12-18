@@ -39,6 +39,7 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
           </span>
         )}
         <span className="tag sm card-tag">{c.tag}</span>
+        {c.isNew && <span className="new-badge card-new">New</span>}
         {c.photos.length > 1 && (
           <span className="card-count">{c.photos.length} photos</span>
         )}

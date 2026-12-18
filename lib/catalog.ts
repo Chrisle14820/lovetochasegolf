@@ -48,7 +48,10 @@ export type Club = {
   category: string;
   /** Club type from the sheet (Driver, Putter …). */
   type: string;
+  /** Name as the sheet has it, minus the "NEW" marker (that shows as a badge instead). */
   name: string;
+  /** Brand new, still in the plastic: the sheet name starts with "NEW". */
+  isNew: boolean;
   loft: string;
   details: string;
   /** Card fields: brand and model split from the name, plus the specs line pieces. */
@@ -65,6 +68,7 @@ export type Club = {
 const BRANDS: [RegExp, string][] = [
   [/^scotty cameron\b/i, "Scotty Cameron"],
   [/^tour edge\b/i, "Tour Edge"],
+  [/^showhand golf\b/i, "Showhand Golf"],
   [/^tommy arm(ou?r)\b/i, "Tommy Armour"],
   [/^ray cook\b/i, "Ray Cook"],
   [/^harry taylor\b/i, "Harry Taylor"],
@@ -74,9 +78,27 @@ const BRANDS: [RegExp, string][] = [
   [/^(xxio|pxg|bgt|tzt)\b/i, ""], // all-caps brands: keep as written, upper-cased
 ];
 
-/** "LH TaylorMade Spider Tour X" → { brand: "TaylorMade", model: "Spider Tour X" }; a leading "Vintage" is dropped too. */
+/**
+ * Markers the sheet puts in front of a name, in any order: "NEW" (brand new, upper case only),
+ * "LH" (left-handed) and "Vintage". "NEW LH Callaway Mavrick" → new, left-handed, base "Callaway Mavrick".
+ */
+export function parseName(raw: string) {
+  let base = raw.trim();
+  let isNew = false, left = false, vintage = false;
+  const kept: string[] = []; // LH / Vintage stay in the displayed name; NEW becomes a badge
+  for (let m; (m = base.match(/^(NEW|LH|Vintage)\s+/i)); base = base.slice(m[0].length)) {
+    const word = m[1];
+    if (word === "NEW") isNew = true;
+    else if (/^lh$/i.test(word)) (left = true), kept.push(word);
+    else if (/^vintage$/i.test(word)) (vintage = true), kept.push(word);
+    else break; // "New" / "new" in mixed case is part of the name, not the marker
+  }
+  return { base, isNew, left, vintage, name: [...kept, base].join(" ") };
+}
+
+/** "TaylorMade Spider Tour X" → { brand: "TaylorMade", model: "Spider Tour X" }; leading markers are dropped. */
 export function splitName(name: string) {
-  const n = name.replace(/^LH\s+/i, "").replace(/^Vintage\s+/i, "").trim();
+  const n = parseName(name).base;
   const vice = n.match(/^(.*?)\bVice Golf\b\s*(.*)$/i); // "Limited Edition USA Vice Golf Driver"
   if (vice) return { brand: "Vice Golf", model: `${vice[1]}${vice[2]}`.trim() || n };
   for (const [re, label] of BRANDS) {
@@ -95,7 +117,7 @@ function loftLabel(category: string, loft?: string) {
   if (/^\d+$/.test(l)) {
     if (category === "Fairway Wood") return l + "-wood";
     if (category === "Hybrid") return l + "H";
-    if (category === "Single Iron") return l + "-iron";
+    if (category === "Single Iron" || category === "Utility Iron") return l + "-iron";
   }
   return l;
 }
@@ -119,11 +141,10 @@ export function toClub(r: CatalogRow): Club {
   const type = (r.category ?? "").trim() || "Other";
   const rawFlex = (r.flex ?? "").trim();
   const flex = rawFlex && !/^(other|n\/a)/i.test(rawFlex) && rawFlex !== "Wedge" ? rawFlex : "";
-  const name = String(r.name).trim();
-  const vintage = /^(LH\s+)?Vintage\s/i.test(name);
+  const { name, isNew, left: lhName, vintage } = parseName(String(r.name));
   const category = vintage ? "Vintage" : type;
   const loft = loftLabel(type, r.loft);
-  const left = /left/i.test(r.hand ?? "") || /^LH\s/i.test(name);
+  const left = lhName || /left/i.test(r.hand ?? "");
   const hand = left ? "Left Handed" : /right/i.test(r.hand ?? "") ? "Right Handed" : "";
   const condition = (r.condition ?? "").trim();
   const notes = (r.notes ?? "").trim();
@@ -132,6 +153,7 @@ export function toClub(r: CatalogRow): Club {
     category,
     type,
     name,
+    isNew,
     loft,
     details: [vintage ? type : "", flex, left ? "Left-handed" : "", condition, notes].filter(Boolean).join(" · "),
     ...splitName(name),
@@ -155,7 +177,7 @@ export function buildCategories(clubs: Club[]): [string, string][] {
 export function matches(c: Club, category: string, query: string) {
   if (category !== "all" && c.category !== category) return false;
   if (!query) return true;
-  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category} ${c.type}`.toLowerCase();
+  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category} ${c.type}${c.isNew ? " new" : ""}`.toLowerCase();
   return query.split(/\s+/).every((w) => hay.includes(w));
 }
 
@@ -168,7 +190,7 @@ export function pickMessage(items: Club[]) {
   const total = items.reduce((a, c) => a + c.price, 0);
   return (
     "Hi! I'm interested in these clubs from your list:\n" +
-    items.map((c) => `${c.tag}: ${c.name}${c.loft ? " (" + c.loft + ")" : ""}, ${money(c.price)}`).join("\n") +
+    items.map((c) => `${c.tag}: ${c.isNew ? "NEW " : ""}${c.name}${c.loft ? " (" + c.loft + ")" : ""}, ${money(c.price)}`).join("\n") +
     (total ? `\nTotal: ${money(total)}.` : "") +
     " Are they still available?"
   );

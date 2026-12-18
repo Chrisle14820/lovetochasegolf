@@ -183,6 +183,10 @@
     "folder": "SI-03 - Nike - SQ Sumo - Single Iron",
     "count": 5
   },
+  "SI-05": {
+    "folder": "SI-05 - Cobra - King Forged Tec Copper - Single Iron",
+    "count": 5
+  },
   "UT-01": {
     "folder": "UT-01 - Tour Edge - Exotics EXS Ti-Utility - Utility Iron",
     "count": 6
@@ -194,10 +198,6 @@
   "UT-03": {
     "folder": "UT-03 - Srixon - ZX Mainframe Utility - Utility Iron",
     "count": 6
-  },
-  "UT-04": {
-    "folder": "UT-04 - Cobra - King Forged Tec Copper - Utility Iron",
-    "count": 5
   },
   "UT-05": {
     "folder": "UT-05 - Nike - Vapor Pro Combo - Utility Iron",

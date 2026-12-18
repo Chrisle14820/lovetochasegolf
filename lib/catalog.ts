@@ -21,8 +21,10 @@ export const ORDER: [string, string][] = [
   ["Hybrid", "Hybrids"],
   ["Iron Set", "Iron sets"],
   ["Single Iron", "Single irons"],
+  ["Utility Iron", "Utility irons"],
   ["Putter", "Putters"],
   ["Wedge", "Wedges"],
+  ["Vintage", "Vintage"], // any club whose name starts with "Vintage", whatever its type
 ];
 
 /** One row of the Catalog sheet, as the CSV headers name it. */
@@ -42,7 +44,10 @@ export type CatalogRow = {
 
 export type Club = {
   tag: string;
+  /** Section it is listed in: its type, or "Vintage" for vintage clubs. */
   category: string;
+  /** Club type from the sheet (Driver, Putter …). */
+  type: string;
   name: string;
   loft: string;
   details: string;
@@ -69,9 +74,9 @@ const BRANDS: [RegExp, string][] = [
   [/^(xxio|pxg|bgt|tzt)\b/i, ""], // all-caps brands: keep as written, upper-cased
 ];
 
-/** "LH TaylorMade Spider Tour X" → { brand: "TaylorMade", model: "Spider Tour X" }. */
+/** "LH TaylorMade Spider Tour X" → { brand: "TaylorMade", model: "Spider Tour X" }; a leading "Vintage" is dropped too. */
 export function splitName(name: string) {
-  const n = name.replace(/^LH\s+/i, "").trim();
+  const n = name.replace(/^LH\s+/i, "").replace(/^Vintage\s+/i, "").trim();
   const vice = n.match(/^(.*?)\bVice Golf\b\s*(.*)$/i); // "Limited Edition USA Vice Golf Driver"
   if (vice) return { brand: "Vice Golf", model: `${vice[1]}${vice[2]}`.trim() || n };
   for (const [re, label] of BRANDS) {
@@ -111,11 +116,13 @@ function photoList(tag: string, value?: string) {
 
 export function toClub(r: CatalogRow): Club {
   const tag = String(r.tag).trim();
-  const category = (r.category ?? "").trim() || "Other";
+  const type = (r.category ?? "").trim() || "Other";
   const rawFlex = (r.flex ?? "").trim();
   const flex = rawFlex && !/^(other|n\/a)/i.test(rawFlex) && rawFlex !== "Wedge" ? rawFlex : "";
   const name = String(r.name).trim();
-  const loft = loftLabel(category, r.loft);
+  const vintage = /^(LH\s+)?Vintage\s/i.test(name);
+  const category = vintage ? "Vintage" : type;
+  const loft = loftLabel(type, r.loft);
   const left = /left/i.test(r.hand ?? "") || /^LH\s/i.test(name);
   const hand = left ? "Left Handed" : /right/i.test(r.hand ?? "") ? "Right Handed" : "";
   const condition = (r.condition ?? "").trim();
@@ -123,11 +130,12 @@ export function toClub(r: CatalogRow): Club {
   return {
     tag,
     category,
+    type,
     name,
     loft,
-    details: [flex, left ? "Left-handed" : "", condition, notes].filter(Boolean).join(" · "),
+    details: [vintage ? type : "", flex, left ? "Left-handed" : "", condition, notes].filter(Boolean).join(" · "),
     ...splitName(name),
-    specs: [hand, loft, flex, notes].filter(Boolean).join(" • "),
+    specs: [vintage ? type : "", hand, loft, flex, notes].filter(Boolean).join(" • "),
     condition,
     price: Number(String(r.price ?? "").replace(/[^0-9.]/g, "")) || 0,
     photos: photoList(tag, r.photos),
@@ -135,18 +143,19 @@ export function toClub(r: CatalogRow): Club {
   };
 }
 
-/** Categories present in the data: the standard ones in shop order, then any others. */
+/** Categories present in the data: the standard ones in shop order, then any others, then Vintage. */
 export function buildCategories(clubs: Club[]): [string, string][] {
   const seen = new Set(clubs.map((c) => c.category));
-  const cats = ORDER.filter(([k]) => seen.has(k));
+  const cats = ORDER.filter(([k]) => k !== "Vintage" && seen.has(k));
   for (const k of seen) if (!ORDER.some(([o]) => o === k)) cats.push([k, k]);
+  if (seen.has("Vintage")) cats.push(["Vintage", "Vintage"]);
   return cats;
 }
 
 export function matches(c: Club, category: string, query: string) {
   if (category !== "all" && c.category !== category) return false;
   if (!query) return true;
-  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category}`.toLowerCase();
+  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category} ${c.type}`.toLowerCase();
   return query.split(/\s+/).every((w) => hay.includes(w));
 }
 

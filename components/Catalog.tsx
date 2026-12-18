@@ -60,7 +60,13 @@ export default function Catalog() {
           saved = JSON.parse(localStorage.getItem(PICKS_KEY) || "[]");
         } catch {}
         setClubs(list);
-        setPicked(new Set(saved.filter((t) => list.some((c) => c.tag === t && !comingSoon(c)))));
+        setPicked(
+          new Set(
+            saved.filter((t) =>
+              list.some((c) => c.tag === t && !comingSoon(c)),
+            ),
+          ),
+        );
         setUpdated(
           new Date().toLocaleDateString("en-US", {
             month: "short",
@@ -126,10 +132,10 @@ export default function Catalog() {
 
   const stats =
     status === "loading"
-      ? "Love To Chase Collectibles · loading inventory…"
+      ? "Love To Chase Golf · loading inventory…"
       : status === "error"
-        ? "Love To Chase Collectibles"
-        : `${clubs.length} clubs · Love To Chase Collectibles · updated ${updated}`;
+        ? "Love To Chase Golf"
+        : `${clubs.length} clubs · Love To Chase Golf · updated ${updated}`;
 
   const chips: [string, string, number][] = [
     ["all", "All", clubs.length],
@@ -220,7 +226,14 @@ export default function Catalog() {
                       {range ? " · " + range : ""}
                     </span>
                     <span className="chev" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
                         <path d="M6 9l6 6 6-6" />
                       </svg>
                     </span>

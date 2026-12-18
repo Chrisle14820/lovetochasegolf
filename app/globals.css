@@ -102,6 +102,7 @@ main{padding-bottom:140px}
 .badge.mint{background:#1fae4b}
 .card-add{margin-top:10px;height:42px;border:0;border-radius:6px;background:var(--g2);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .card-add[aria-pressed=true]{background:var(--y);color:var(--yi)}
+.card-add:disabled,.btn:disabled{background:light-dark(#dfe5dc,#2a3d33);color:var(--mut);cursor:not-allowed}
 @media(max-width:640px){.card{padding:8px}.card-model{font-size:18px}.card-price .pr{font-size:22px}.card-note{display:none}}
 
 /* Picks tray */

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { type Club, detailLine, money } from "@/lib/catalog";
+import { type Club, comingSoon, detailLine, money } from "@/lib/catalog";
 
 type Props = {
   club: Club | null;
@@ -68,7 +68,7 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
               <img key={u} src={u} alt={`${club?.name} photo ${i + 1}`} loading={i ? "lazy" : "eager"} />
             ))
           ) : (
-            <div className="none">Photos coming soon – message me for pictures</div>
+            <div className="none">Club coming soon</div>
           )}
         </div>
         <button className="nav p" aria-label="Previous photo" hidden={!many} onClick={() => step(-1)}>
@@ -87,9 +87,9 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
           <h3>{club.name}</h3>
           <div className="dt">{detailLine(club)}</div>
           <div className="drow">
-            <span className="pr">{money(club.price)}</span>
-            <button className="btn y" onClick={() => onToggle(club.tag)}>
-              {picked ? "✓ In my picks" : "Add to my picks"}
+            {!comingSoon(club) && <span className="pr">{money(club.price)}</span>}
+            <button className="btn y" disabled={comingSoon(club)} onClick={() => onToggle(club.tag)}>
+              {comingSoon(club) ? "Coming soon" : picked ? "✓ In my picks" : "Add to my picks"}
             </button>
           </div>
         </div>

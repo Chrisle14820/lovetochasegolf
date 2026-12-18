@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { type Club, money } from "@/lib/catalog";
+import { type Club, comingSoon, money } from "@/lib/catalog";
 import { BallIcon } from "./Thumb";
 
 type Props = {
@@ -15,6 +15,7 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
   const [failed, setFailed] = useState(false);
   const src = c.photos[0];
   const mint = /^(mint|new)/i.test(c.condition);
+  const soon = comingSoon(c);
 
   return (
     <li className={`card${picked ? " on" : ""}`}>
@@ -34,7 +35,7 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
         ) : (
           <span className="card-ph">
             <BallIcon />
-            <small>Photos coming soon</small>
+            <small>{soon ? "Club coming soon" : "Photo unavailable"}</small>
           </span>
         )}
         <span className="tag sm card-tag">{c.tag}</span>
@@ -53,16 +54,17 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
         {c.condition && (
           <span className={`badge${mint ? " mint" : ""}`}>{c.condition}</span>
         )}
-        <span className="pr">{money(c.price)}</span>
+        {!soon && <span className="pr">{money(c.price)}</span>}
         <span className="card-note">Local pickup/dropoff in Arlington, TX</span>
       </div>
 
       <button
         className="card-add"
         aria-pressed={picked}
+        disabled={soon}
         onClick={() => onToggle(c.tag)}
       >
-        {picked ? "✓ In my picks" : "+ Add to picks"}
+        {soon ? "Coming soon" : picked ? "✓ In my picks" : "+ Add to picks"}
       </button>
     </li>
   );

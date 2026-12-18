@@ -6,6 +6,7 @@ import {
   type CatalogRow,
   type Club,
   buildCategories,
+  comingSoon,
   matches,
   money,
   toClub,
@@ -59,7 +60,7 @@ export default function Catalog() {
           saved = JSON.parse(localStorage.getItem(PICKS_KEY) || "[]");
         } catch {}
         setClubs(list);
-        setPicked(new Set(saved.filter((t) => list.some((c) => c.tag === t))));
+        setPicked(new Set(saved.filter((t) => list.some((c) => c.tag === t && !comingSoon(c)))));
         setUpdated(
           new Date().toLocaleDateString("en-US", {
             month: "short",

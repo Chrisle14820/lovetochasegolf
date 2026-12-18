@@ -150,6 +150,9 @@ export function matches(c: Club, category: string, query: string) {
   return query.split(/\s+/).every((w) => hay.includes(w));
 }
 
+/** A club with no photos yet is listed as coming soon: no price shown and it can't be added to picks. */
+export const comingSoon = (c: Club) => c.photos.length === 0;
+
 export const detailLine = (c: Club) => [c.loft, c.details].filter(Boolean).join(" · ");
 
 export function pickMessage(items: Club[]) {

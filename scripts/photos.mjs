@@ -12,8 +12,8 @@ import { readdir, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-// Your master photo folder, one sub-folder per club. Relative paths are from the repo root.
-const SRC = process.env.PHOTOS_SRC || "../Golf Clubs";
+// Your master photo folder, one sub-folder per club. A full path, so it keeps working if the repo moves.
+const SRC = process.env.PHOTOS_SRC || "E:/Golf Clubs";
 const OUT = "public/photos";
 
 try {

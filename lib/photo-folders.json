@@ -103,6 +103,10 @@
     "folder": "FW-04 - TaylorMade - RBZ Tour - Fairway Wood",
     "count": 5
   },
+  "FW-05": {
+    "folder": "FW-05 - TaylorMade - Glorie F - Fairway Wood",
+    "count": 5
+  },
   "FW-06": {
     "folder": "FW-06 - Ping - G440 MAX - Fairway Wood",
     "count": 5
@@ -117,7 +121,7 @@
   },
   "HY-01": {
     "folder": "HY-01 - Callaway - Quantum Max - Hybrid",
-    "count": 4
+    "count": 5
   },
   "HY-02": {
     "folder": "HY-02 - Callaway - Mavrik - Hybrid",
@@ -141,11 +145,15 @@
   },
   "HY-07": {
     "folder": "HY-07 - XXIO - 12 - Hybrid",
-    "count": 4
+    "count": 5
   },
   "IR-01": {
     "folder": "IR-01 - Srixon - ZX4 MK II - Iron Set",
     "count": 4
+  },
+  "IR-02": {
+    "folder": "IR-02 - TaylorMade - Qi HL - Iron Set",
+    "count": 6
   },
   "IR-03": {
     "folder": "IR-03 - PXG - 0211 XCOR2 - Iron Set",
@@ -171,6 +179,10 @@
     "folder": "PT-05 - TaylorMade - TP Hydroblast Bandon 1 - Putter",
     "count": 4
   },
+  "PT-07": {
+    "folder": "PT-07 - Odyssey - Giraffe Beam Jailbird - Putter",
+    "count": 5
+  },
   "PT-08": {
     "folder": "PT-08 - Odyssey - Giraffe Beam 1 - Putter",
     "count": 4
@@ -189,11 +201,23 @@
   },
   "PT-12": {
     "folder": "PT-12 - Odyssey - White Hot Pro #7 - Putter",
-    "count": 3
+    "count": 5
+  },
+  "PT-13": {
+    "folder": "PT-13 - Odyssey - 2-ball Eleven Triple Track Putter - Putter",
+    "count": 5
   },
   "PT-14": {
     "folder": "PT-14 - Bettinardi - BB-28 Armlock - Putter",
     "count": 4
+  },
+  "PT-15": {
+    "folder": "PT-15 - Bettinardi - Studio Stock #10 - Putter",
+    "count": 5
+  },
+  "PT-16": {
+    "folder": "PT-16 - Bettinardi - 340TR - Putter",
+    "count": 5
   },
   "PT-17": {
     "folder": "PT-17 - Mizuno - Mcraft - Putter",
@@ -203,6 +227,10 @@
     "folder": "PT-18 - Pyramid - Aztec - AZ1 - Putter",
     "count": 4
   },
+  "PT-19": {
+    "folder": "PT-19 - Burke - Cat 37 - Putter",
+    "count": 5
+  },
   "PT-20": {
     "folder": "PT-20 - BGT - Paradox Mallet - Putter",
     "count": 5
@@ -211,13 +239,49 @@
     "folder": "PT-21 - Showhand Golf - Joker X Tiber 7-30 Putter - Putter",
     "count": 5
   },
+  "PT-22": {
+    "folder": "PT-22 - Northwestern - JC Snead Vintage - Putter",
+    "count": 2
+  },
+  "PT-23": {
+    "folder": "PT-23 - Tommy Armour - Silver Scott Vintage - Putter",
+    "count": 2
+  },
+  "PT-24": {
+    "folder": "PT-24 - MacGregor - 317S Vintage - Putter",
+    "count": 2
+  },
+  "PT-25": {
+    "folder": "PT-25 - InZone - Dagger Broomstick - Putter",
+    "count": 4
+  },
+  "PT-26": {
+    "folder": "PT-26 - Ray Cook - Vintage Vintage - Putter",
+    "count": 2
+  },
+  "PT-27": {
+    "folder": "PT-27 - Wilson - Original Napa Vintage - Putter",
+    "count": 2
+  },
+  "PT-28": {
+    "folder": "PT-28 - Napa - Gold Refinished Vintage Putter - Putter",
+    "count": 2
+  },
   "SI-01": {
     "folder": "SI-01 - Tommy Armour - 845 V-31 Blade - Single Iron",
     "count": 5
   },
+  "SI-02": {
+    "folder": "SI-02 - Nike - Slingshot - Single Iron",
+    "count": 4
+  },
   "SI-03": {
     "folder": "SI-03 - Nike - SQ Sumo - Single Iron",
     "count": 5
+  },
+  "SI-04": {
+    "folder": "SI-04 - Nike - SQ Sumo - Single Iron",
+    "count": 4
   },
   "SI-05": {
     "folder": "SI-05 - Cobra - King Forged Tec Copper - Single Iron",
@@ -239,13 +303,73 @@
     "folder": "UT-05 - Nike - Vapor Pro Combo - Utility Iron",
     "count": 6
   },
+  "WG-01": {
+    "folder": "WG-01 - Titleist - Vokey Tour Chrome - Wedge",
+    "count": 1
+  },
+  "WG-04": {
+    "folder": "WG-04 - Titleist - Vokey SM7 Tour Chrome - Wedge",
+    "count": 3
+  },
+  "WG-05": {
+    "folder": "WG-05 - Titleist - Vokey SM7 Tour Chrome - Wedge",
+    "count": 3
+  },
+  "WG-06": {
+    "folder": "WG-06 - Titleist - Vokey SM7 Tour Chrome - Wedge",
+    "count": 3
+  },
+  "WG-08": {
+    "folder": "WG-08 - Titleist - Vokey SM9 Tour Chrome - Wedge",
+    "count": 3
+  },
+  "WG-09": {
+    "folder": "WG-09 - Titleist - Vokey SM9 Tour Chrome - Wedge",
+    "count": 2
+  },
+  "WG-10": {
+    "folder": "WG-10 - Titleist - Vokey SM9 Tour Chrome - Wedge",
+    "count": 2
+  },
   "WG-11": {
     "folder": "WG-11 - Titleist - Vokey SM10 Tour Chrome - Wedge",
-    "count": 4
+    "count": 7
+  },
+  "WG-12": {
+    "folder": "WG-12 - Titleist - Vokey SM10 Tour Chrome - Wedge",
+    "count": 3
+  },
+  "WG-13": {
+    "folder": "WG-13 - Titleist - Vokey SM11 Raw - Wedge",
+    "count": 3
   },
   "WG-14": {
     "folder": "WG-14 - Titleist - Vokey SM11 Tour Chrome - Wedge",
     "count": 5
+  },
+  "WG-17": {
+    "folder": "WG-17 - Cleveland - RTZ Black Satin - Wedge",
+    "count": 3
+  },
+  "WG-18": {
+    "folder": "WG-18 - Cleveland - RTZ Tour Satin -2FL - Wedge",
+    "count": 3
+  },
+  "WG-19": {
+    "folder": "WG-19 - Cleveland - RTZ Tour Satin - Wedge",
+    "count": 3
+  },
+  "WG-20": {
+    "folder": "WG-20 - Cleveland - RTX6 Zipcore - Wedge",
+    "count": 3
+  },
+  "WG-23": {
+    "folder": "WG-23 - TaylorMade - MG3 - Wedge",
+    "count": 3
+  },
+  "WG-26": {
+    "folder": "WG-26 - Mizuno - T25 - Wedge",
+    "count": 2
   },
   "WG-29": {
     "folder": "WG-29 - Honma - Tour World - Wedge",

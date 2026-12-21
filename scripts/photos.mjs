@@ -7,7 +7,7 @@
 // Photos are numbered in file-name order, so the first one (the thumbnail) is the
 // lowest IMG number. To choose a different thumbnail, put "00-" in front of that
 // original's file name. Run with: npm run photos
-// To read the originals from somewhere else: set PHOTOS_SRC, e.g. PHOTOS_SRC=photos-src npm run photos
+// To read the originals from somewhere else: set PHOTOS_SRC, e.g. PHOTOS_SRC="D:/Golf Clubs" npm run photos
 import { readdir, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";

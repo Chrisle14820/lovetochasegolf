@@ -1,7 +1,7 @@
 {
   "DR-01": {
     "folder": "DR-01 - Callaway - Quantum Max - Driver",
-    "count": 4
+    "count": 5
   },
   "DR-02": {
     "folder": "DR-02 - Callaway - EPIC Max LS - Driver",
@@ -27,25 +27,37 @@
     "folder": "DR-07 - Callaway - Epic Flash - Driver",
     "count": 5
   },
+  "DR-08": {
+    "folder": "DR-08 - Callaway - Paradym - Driver",
+    "count": 5
+  },
   "DR-09": {
     "folder": "DR-09 - TaylorMade - Qi35 - Driver",
     "count": 5
   },
   "DR-10": {
     "folder": "DR-10 - TaylorMade - RocketBallz Stage 2 - Driver",
-    "count": 3
+    "count": 5
   },
   "DR-11": {
     "folder": "DR-11 - TaylorMade - M2 - Driver",
     "count": 5
   },
+  "DR-12": {
+    "folder": "DR-12 - TaylorMade - M3 - Driver",
+    "count": 5
+  },
   "DR-13": {
     "folder": "DR-13 - TaylorMade - Sim2 Max - Driver",
-    "count": 4
+    "count": 5
   },
   "DR-14": {
     "folder": "DR-14 - TaylorMade - Sim MAX - Driver",
     "count": 5
+  },
+  "DR-15": {
+    "folder": "DR-15 - TaylorMade - Glorie F - Driver",
+    "count": 6
   },
   "DR-16": {
     "folder": "DR-16 - TaylorMade - RocketBallz - Driver",
@@ -61,10 +73,14 @@
   },
   "DR-19": {
     "folder": "DR-19 - Titleist - 915 D2 - Driver",
-    "count": 3
+    "count": 5
   },
   "DR-20": {
     "folder": "DR-20 - Ping - G400 - Driver",
+    "count": 5
+  },
+  "DR-21": {
+    "folder": "DR-21 - Mizuno - JPX One - Driver",
     "count": 5
   },
   "DR-22": {
@@ -77,6 +93,14 @@
   },
   "FW-02": {
     "folder": "FW-02 - Callaway - Mavrick - Fairway Wood",
+    "count": 5
+  },
+  "FW-03": {
+    "folder": "FW-03 - TaylorMade - M4 - Fairway Wood",
+    "count": 5
+  },
+  "FW-04": {
+    "folder": "FW-04 - TaylorMade - RBZ Tour - Fairway Wood",
     "count": 5
   },
   "FW-06": {
@@ -95,9 +119,21 @@
     "folder": "HY-01 - Callaway - Quantum Max - Hybrid",
     "count": 4
   },
+  "HY-02": {
+    "folder": "HY-02 - Callaway - Mavrik - Hybrid",
+    "count": 5
+  },
+  "HY-03": {
+    "folder": "HY-03 - TaylorMade - RBZ - Hybrid",
+    "count": 5
+  },
   "HY-04": {
     "folder": "HY-04 - TaylorMade - SIM2 - Hybrid",
     "count": 4
+  },
+  "HY-05": {
+    "folder": "HY-05 - TaylorMade - RBZ - Hybrid",
+    "count": 6
   },
   "HY-06": {
     "folder": "HY-06 - Titleist - GT2 - Hybrid",

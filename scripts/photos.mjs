@@ -1,18 +1,27 @@
 // Builds the site's club photos from the originals, keeping one folder per club.
 //
-//   photos-src/DR-01 - Callaway - Quantum Max - Driver/IMG_7704.JPEG …   (originals, not committed)
+//   E:/Golf Clubs/DR-01 - Callaway - Quantum Max - Driver/IMG_0887.JPG … (originals, outside the repo)
 //   → public/photos/DR-01 - Callaway - Quantum Max - Driver/DR-01-1.jpg … (web-sized, committed)
 //   → lib/photo-folders.json                                             (tag → folder and count, for the site)
 //
 // Photos are numbered in file-name order, so the first one (the thumbnail) is the
 // lowest IMG number. To choose a different thumbnail, put "00-" in front of that
 // original's file name. Run with: npm run photos
+// To read the originals from somewhere else: set PHOTOS_SRC, e.g. PHOTOS_SRC=photos-src npm run photos
 import { readdir, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const SRC = "photos-src";
+// Your master photo folder, one sub-folder per club. Relative paths are from the repo root.
+const SRC = process.env.PHOTOS_SRC || "../Golf Clubs";
 const OUT = "public/photos";
+
+try {
+  await readdir(SRC);
+} catch {
+  console.error(`Can't find the photo folder "${path.resolve(SRC)}". Set PHOTOS_SRC to where your club folders are.`);
+  process.exit(1);
+}
 const MANIFEST = "lib/photo-folders.json";
 const MAX_SIDE = 1200;
 const IMAGE = /\.(jpe?g|png|heic|heif|webp)$/i;

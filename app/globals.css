@@ -73,7 +73,6 @@ main{padding-bottom:140px}
 .sec-toggle[aria-expanded=false] .chev svg{transform:none}
 .sec-toggle:hover .chev{background:var(--g2);border-color:var(--g2);color:#fff}
 .sec-meta{font:500 14px/1 var(--sans);color:var(--mut)}
-.sec-toggle[aria-expanded=false] .sec-meta::after{content:" · tap to show"}
 
 /* Product cards: 5 per row on wide screens, stepping down to 2 on phones */
 .wrap{max-width:1320px}

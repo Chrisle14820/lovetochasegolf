@@ -14,7 +14,7 @@ const barlow = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "Love To Chase Golf – Clubs for Sale",
+  title: "Golf Clubs - New/Pre-owned Golf Clubs for Sale",
   description:
     "New & Pre-owned golf clubs for sale in DFW: drivers, fairway woods, hybrids, irons, putters and wedges. Local pickup in Arlington, TX.",
   other: {

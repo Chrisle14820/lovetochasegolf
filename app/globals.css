@@ -61,7 +61,7 @@ main{padding-bottom:140px}
 .tag.sm{font-size:14px;padding:1px 7px 1px 16px;display:inline-block;margin-bottom:3px}
 .tag.sm::before{left:5px;width:6px;height:6px;margin-top:-3px}
 .pcount{font-size:12px;color:var(--mut);margin-left:6px}
-.foot{color:var(--mut);font-size:14px;padding:28px 0 8px}
+.foot{color:var(--mut);font-size:14px;padding:28px 0 8px;text-align:center}
 
 /* Collapsible section headers */
 .sec h2{margin:0;padding-bottom:8px;border-bottom:2px solid var(--g2)}

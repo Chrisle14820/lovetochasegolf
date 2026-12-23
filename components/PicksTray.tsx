@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { CONFIG, type Club, money, pickMessage } from "@/lib/catalog";
+import { trapTab } from "@/lib/trapTab";
 
 /** Bottom tray listing the shopper's picks, with ways to message the seller. */
 export default function PicksTray({ items, onClear }: { items: Club[]; onClear: () => void }) {
@@ -91,6 +92,7 @@ export default function PicksTray({ items, onClear }: { items: Club[]; onClear: 
         ref={noticeRef}
         aria-labelledby="notice-title"
         onClose={() => setNotice(null)}
+        onKeyDown={trapTab}
         onClick={(e) => e.target === e.currentTarget && setNotice(null)}
       >
         <h3 id="notice-title">{notice === "manual" ? "Copy your message" : "✓ Your message is copied"}</h3>

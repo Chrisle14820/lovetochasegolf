@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { type Club, comingSoon, detailLine, money } from "@/lib/catalog";
+import { trapTab } from "@/lib/trapTab";
 
 type Props = {
   club: Club | null;
@@ -53,6 +54,7 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && dlg.current?.close()}
       onKeyDown={(e) => {
+        trapTab(e);
         if (e.key === "ArrowLeft") step(-1);
         if (e.key === "ArrowRight") step(1);
       }}
@@ -88,7 +90,12 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
           <h3>{club.name}</h3>
           <div className="dt">{detailLine(club)}</div>
           <div className="drow">
-            {!comingSoon(club) && <span className="pr">{money(club.price)}</span>}
+            {!comingSoon(club) && (
+              <div className="dprice">
+                <span className="pr">{money(club.price)}</span>
+                <span className="dnote">Local pickup/dropoff in Arlington, TX</span>
+              </div>
+            )}
             <button className="btn y" disabled={comingSoon(club)} onClick={() => onToggle(club.tag)}>
               {comingSoon(club) ? "Coming soon" : picked ? "✓ In my picks" : "Add to my picks"}
             </button>

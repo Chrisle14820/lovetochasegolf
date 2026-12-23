@@ -34,6 +34,7 @@ export type CatalogRow = {
   category?: string;
   loft?: string;
   flex?: string;
+  /** "RH" or "LH", from the Inventory "Dexterity" column. */
   hand?: string;
   condition?: string;
   notes?: string;
@@ -148,8 +149,10 @@ export function toClub(r: CatalogRow): Club {
   const { name, isNew, left: lhName, vintage } = parseName(String(r.name));
   const category = vintage ? "Vintage" : type;
   const loft = loftLabel(type, r.loft);
-  const left = lhName || /left/i.test(r.hand ?? "");
-  const hand = left ? "Left Handed" : /right/i.test(r.hand ?? "") ? "Right Handed" : "";
+  // The sheet's hand column is "RH" or "LH" (older rows may still say "Right-handed"/"Left-handed").
+  const rawHand = (r.hand ?? "").trim();
+  const left = lhName || /^l/i.test(rawHand);
+  const hand = left ? "LH" : /^r/i.test(rawHand) ? "RH" : ""; // shown as is, like the sheet
   const condition = (r.condition ?? "").trim();
   const notes = (r.notes ?? "").trim();
   return {
@@ -159,7 +162,7 @@ export function toClub(r: CatalogRow): Club {
     name,
     isNew,
     loft,
-    details: [vintage ? type : "", flex, left ? "Left-handed" : "", condition, notes].filter(Boolean).join(" · "),
+    details: [vintage ? type : "", flex, hand, condition, notes].filter(Boolean).join(" · "),
     ...splitName(name),
     specs: [vintage ? type : "", hand, loft, flex, notes].filter(Boolean).join(" • "),
     condition,
@@ -182,7 +185,9 @@ export function buildCategories(clubs: Club[]): [string, string][] {
 export function matches(c: Club, category: string, query: string) {
   if (category !== "all" && c.category !== category) return false;
   if (!query) return true;
-  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category} ${c.type}${c.isNew ? " new" : ""}`.toLowerCase();
+  // The cards say RH/LH, but shoppers may search "left handed" or "lefty", so add the words too.
+  const handWords = / LH( |$)/.test(` ${c.specs} `) ? " left handed lefty" : / RH( |$)/.test(` ${c.specs} `) ? " right handed" : "";
+  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category} ${c.type}${c.isNew ? " new" : ""}${handWords}`.toLowerCase();
   return query.split(/\s+/).every((w) => hay.includes(w));
 }
 

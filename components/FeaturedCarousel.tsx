@@ -8,7 +8,7 @@ import ClubCard from "./ClubCard";
 type Props = {
   clubs: Club[];
   picked: Set<string>;
-  onOpen: (tag: string) => void;
+  onOpen: (tag: string, from?: HTMLElement) => void;
   onToggle: (tag: string) => void;
 };
 

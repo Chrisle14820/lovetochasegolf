@@ -147,6 +147,10 @@
     "folder": "HY-07 - XXIO - 12 - Hybrid",
     "count": 5
   },
+  "HY-09": {
+    "folder": "HY-09",
+    "count": 6
+  },
   "IR-01": {
     "folder": "IR-01 - Srixon - ZX4 MK II - Iron Set",
     "count": 4
@@ -287,6 +291,10 @@
     "folder": "SI-05 - Cobra - King Forged Tec Copper - Single Iron",
     "count": 5
   },
+  "SI-06": {
+    "folder": "SI-06 - Nike - Vapor Pro Combo - Utility Iron",
+    "count": 6
+  },
   "UT-01": {
     "folder": "UT-01 - Tour Edge - Exotics EXS Ti-Utility - Utility Iron",
     "count": 6
@@ -299,16 +307,16 @@
     "folder": "UT-03 - Srixon - ZX Mainframe Utility - Utility Iron",
     "count": 6
   },
-  "UT-05": {
-    "folder": "UT-05 - Nike - Vapor Pro Combo - Utility Iron",
-    "count": 6
-  },
   "WG-01": {
     "folder": "WG-01 - Titleist - Vokey Tour Chrome - Wedge",
     "count": 1
   },
   "WG-02": {
     "folder": "WG-02 - Titleist - Vokey Tour Chrome - Wedge",
+    "count": 3
+  },
+  "WG-03": {
+    "folder": "WG-03 - Titleist - Vokey SM5 M grind - Wedge",
     "count": 3
   },
   "WG-04": {
@@ -321,6 +329,10 @@
   },
   "WG-06": {
     "folder": "WG-06 - Titleist - Vokey SM7 Tour Chrome - Wedge",
+    "count": 3
+  },
+  "WG-07": {
+    "folder": "WG-07 - Titleist - Vokey SM7 Black Jet - Wedge",
     "count": 3
   },
   "WG-08": {
@@ -337,7 +349,7 @@
   },
   "WG-11": {
     "folder": "WG-11 - Titleist - Vokey SM10 Tour Chrome - Wedge",
-    "count": 7
+    "count": 3
   },
   "WG-12": {
     "folder": "WG-12 - Titleist - Vokey SM10 Tour Chrome - Wedge",
@@ -350,6 +362,14 @@
   "WG-14": {
     "folder": "WG-14 - Titleist - Vokey SM11 Tour Chrome - Wedge",
     "count": 5
+  },
+  "WG-15": {
+    "folder": "WG-15 - Cleveland - RTX-3 Tour Satin - Wedge",
+    "count": 3
+  },
+  "WG-16": {
+    "folder": "WG-16 - Cleveland - RTX-3 - Wedge",
+    "count": 3
   },
   "WG-17": {
     "folder": "WG-17 - Cleveland - RTZ Black Satin - Wedge",
@@ -367,8 +387,24 @@
     "folder": "WG-20 - Cleveland - RTX6 Zipcore - Wedge",
     "count": 3
   },
+  "WG-21": {
+    "folder": "WG-21 - Callaway - Jaws Full face RAW - Wedge",
+    "count": 3
+  },
+  "WG-22": {
+    "folder": "WG-22 - Callaway - JAWS - Wedge",
+    "count": 3
+  },
   "WG-23": {
     "folder": "WG-23 - TaylorMade - MG3 - Wedge",
+    "count": 3
+  },
+  "WG-24": {
+    "folder": "WG-24 - TaylorMade - Milled Grind 2 Black - Wedge",
+    "count": 3
+  },
+  "WG-25": {
+    "folder": "WG-25 - TaylorMade - Hi-Toe - Wedge",
     "count": 3
   },
   "WG-26": {
@@ -378,5 +414,9 @@
   "WG-29": {
     "folder": "WG-29 - Honma - Tour World - Wedge",
     "count": 4
+  },
+  "WG-30": {
+    "folder": "WG-30 - Harry Taylor - Series 305 - Wedge",
+    "count": 3
   }
 }

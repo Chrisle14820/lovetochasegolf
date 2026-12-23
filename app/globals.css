@@ -645,7 +645,13 @@ main {
   text-transform: uppercase;
   cursor: pointer;
 }
-.card-add[aria-pressed="true"] {
+/* The dialog's add button matches the card's: green to add, yellow once it's in the picks. */
+.dadd {
+  background: var(--g2);
+  color: #fff;
+}
+.card-add[aria-pressed="true"],
+.dadd[aria-pressed="true"] {
   background: var(--y);
   color: var(--yi);
 }
@@ -1127,5 +1133,66 @@ dialog.dlg::backdrop {
   .dlg .drow .btn {
     height: 50px;
     font-size: 16px;
+  }
+}
+
+/* Opening a club: its photo grows out of the card into the dialog (lib/morph.ts), the details
+   slide out from behind the photo, then the tag swings on its hook like a shop hang tag. */
+::view-transition-group(club-photo) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The card photo and the dialog photo have different shapes: crop instead of stretching. */
+::view-transition-old(club-photo),
+::view-transition-new(club-photo) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+::view-transition-new(club-info) {
+  animation: club-info-in 0.36s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+::view-transition-old(club-info) {
+  animation: club-info-out 0.18s ease-in both;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+@keyframes club-info-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+@keyframes club-info-out {
+  to {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+dialog.dlg[open] .dinfo .tag {
+  display: inline-block;
+  transform-origin: 10px 50%; /* the hole of the tag */
+  animation: tag-swing 1.1s 0.35s ease-out both;
+}
+@keyframes tag-swing {
+  0% {
+    transform: rotate(-22deg);
+  }
+  25% {
+    transform: rotate(14deg);
+  }
+  45% {
+    transform: rotate(-8deg);
+  }
+  65% {
+    transform: rotate(4deg);
+  }
+  82% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: rotate(0);
   }
 }

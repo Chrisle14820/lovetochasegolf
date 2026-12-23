@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { type Club, comingSoon, detailLine, money } from "@/lib/catalog";
 import { trapTab } from "@/lib/trapTab";
+import { closeWithMorph } from "@/lib/morph";
 
 type Props = {
   club: Club | null;
@@ -16,7 +17,8 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
   const car = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
 
-  useEffect(() => {
+  // A layout effect, so the dialog is open by the time a card's morph (lib/morph.ts) looks for it.
+  useLayoutEffect(() => {
     const d = dlg.current;
     if (!d) return;
     if (club) {
@@ -37,6 +39,8 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
   const photos = club?.photos ?? [];
   const many = photos.length > 1;
 
+  const shut = () => closeWithMorph(() => dlg.current?.close());
+
   const step = (n: number) => {
     const c = car.current;
     if (c) c.scrollBy({ left: n * c.clientWidth, behavior: "smooth" });
@@ -52,7 +56,11 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
       ref={dlg}
       aria-label="Club details"
       onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && dlg.current?.close()}
+      onCancel={(e) => {
+        e.preventDefault(); // Esc: close with the morph back into the card
+        shut();
+      }}
+      onClick={(e) => e.target === e.currentTarget && shut()}
       onKeyDown={(e) => {
         trapTab(e);
         if (e.key === "ArrowLeft") step(-1);
@@ -62,7 +70,7 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
       <button
         className="x"
         aria-label="Close"
-        onClick={() => dlg.current?.close()}
+        onClick={shut}
       >
         ×
       </button>
@@ -118,7 +126,8 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
               </div>
             )}
             <button
-              className="btn y"
+              className="btn dadd"
+              aria-pressed={picked}
               disabled={comingSoon(club)}
               onClick={() => onToggle(club.tag)}
             >

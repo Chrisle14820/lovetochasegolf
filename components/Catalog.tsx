@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Papa from "papaparse";
 import {
   CSV_URL,
@@ -15,6 +16,7 @@ import Hero from "./Hero";
 import ClubCard from "./ClubCard";
 import FeaturedCarousel from "./FeaturedCarousel";
 import ClubDialog from "./ClubDialog";
+import { openWithMorph } from "@/lib/morph";
 import PicksTray from "./PicksTray";
 
 const PICKS_KEY = "ltc-picks";
@@ -103,6 +105,11 @@ export default function Catalog() {
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, [status, clubs]);
+
+  // Clicking a card grows the dialog out of that card's photo (see lib/morph.ts).
+  const openFrom = useCallback((tag: string, from?: HTMLElement) => {
+    openWithMorph(from ?? null, () => flushSync(() => setOpenTag(tag)));
+  }, []);
 
   const toggle = useCallback((tag: string) => {
     setPicked((prev) => {
@@ -197,7 +204,7 @@ export default function Catalog() {
           <FeaturedCarousel
             clubs={clubs.filter((c) => c.featured)}
             picked={picked}
-            onOpen={setOpenTag}
+            onOpen={openFrom}
             onToggle={toggle}
           />
         )}
@@ -255,7 +262,7 @@ export default function Catalog() {
                       key={c.tag}
                       club={c}
                       picked={picked.has(c.tag)}
-                      onOpen={setOpenTag}
+                      onOpen={openFrom}
                       onToggle={toggle}
                     />
                   ))}

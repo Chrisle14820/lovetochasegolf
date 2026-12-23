@@ -6,7 +6,8 @@ import { BallIcon } from "./Thumb";
 type Props = {
   club: Club;
   picked: boolean;
-  onOpen: (tag: string) => void;
+  /** `from` is the clicked card part, so the dialog can grow out of this card's photo. */
+  onOpen: (tag: string, from?: HTMLElement) => void;
   onToggle: (tag: string) => void;
 };
 
@@ -21,7 +22,7 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
     <li className={`card${picked ? " on" : ""}`}>
       <button
         className="card-img"
-        onClick={() => onOpen(c.tag)}
+        onClick={(e) => onOpen(c.tag, e.currentTarget)}
         aria-label={`View ${c.tag} ${c.name}`}
       >
         {src && !failed ? (
@@ -45,7 +46,7 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
         )}
       </button>
 
-      <div className="card-body" onClick={() => onOpen(c.tag)}>
+      <div className="card-body" onClick={(e) => onOpen(c.tag, e.currentTarget)}>
         <div className="card-brand">{c.brand}</div>
         <h3 className="card-model">{c.model}</h3>
         {c.specs && <p className="card-specs">{c.specs}</p>}

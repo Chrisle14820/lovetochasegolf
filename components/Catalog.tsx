@@ -1,5 +1,12 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { flushSync } from "react-dom";
 import Papa from "papaparse";
 import {
@@ -40,6 +47,33 @@ export default function Catalog() {
       return next;
     });
   const bar = useRef<HTMLElement>(null);
+
+  // Touch screens swipe the chips natively; this lets a mouse drag them too.
+  const chipsDragged = useRef(false);
+  const dragChips = (e: ReactPointerEvent<HTMLDivElement>) => {
+    chipsDragged.current = false;
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = e.currentTarget;
+    // Leave presses on the scrollbar to the browser.
+    if (e.clientY >= el.getBoundingClientRect().top + el.clientHeight) return;
+    const startX = e.clientX;
+    const startLeft = el.scrollLeft;
+    const drag = new AbortController();
+    const { signal } = drag;
+    const stop = () => drag.abort();
+    window.addEventListener(
+      "pointermove",
+      (ev) => {
+        if (!ev.buttons) return stop();
+        const dx = ev.clientX - startX;
+        if (Math.abs(dx) > 5) chipsDragged.current = true;
+        if (chipsDragged.current) el.scrollLeft = startLeft - dx;
+      },
+      { signal },
+    );
+    window.addEventListener("pointerup", stop, { signal });
+    window.addEventListener("pointercancel", stop, { signal });
+  };
 
   // Load the live catalog from the public Google Sheet.
   useEffect(() => {
@@ -168,7 +202,14 @@ export default function Catalog() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <div className="chips">
+          <div
+            className="chips"
+            onPointerDown={dragChips}
+            onClickCapture={(e) => {
+              // Letting go after a drag shouldn't pick a chip (detail is 0 for keyboard clicks).
+              if (chipsDragged.current && e.detail) e.stopPropagation();
+            }}
+          >
             {chips.map(([k, l, n]) => (
               <button
                 key={k}

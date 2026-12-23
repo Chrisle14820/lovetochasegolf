@@ -170,6 +170,14 @@ input {
   padding-bottom: 2px;
   scrollbar-width: none;
 }
+/* With a mouse there's no swiping, so show a slim scrollbar when the chips don't fit. */
+@media (hover: hover) and (pointer: fine) {
+  .chips {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    padding-bottom: 6px;
+  }
+}
 .chip {
   flex: none;
   height: 40px;

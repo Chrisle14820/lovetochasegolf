@@ -37,6 +37,7 @@ export type CatalogRow = {
   /** "RH" or "LH", from the Inventory "Dexterity" column. */
   hand?: string;
   condition?: string;
+  /** The Inventory "Buyer notes" column: extra details for shoppers (special edition, shaft …). */
   notes?: string;
   price?: string;
   in_hand?: string;
@@ -62,6 +63,8 @@ export type Club = {
   model: string;
   specs: string;
   condition: string;
+  /** Buyer notes: shown only in the club's details view, not on the cards. */
+  notes: string;
   price: number;
   photos: string[];
   inHand: boolean;
@@ -162,9 +165,10 @@ export function toClub(r: CatalogRow): Club {
     name,
     isNew,
     loft,
-    details: [vintage ? type : "", flex, hand, condition, notes].filter(Boolean).join(" · "),
+    details: [vintage ? type : "", flex, hand, condition].filter(Boolean).join(" · "),
     ...splitName(name),
-    specs: [vintage ? type : "", hand, loft, flex, notes].filter(Boolean).join(" • "),
+    specs: [vintage ? type : "", hand, loft, flex].filter(Boolean).join(" • "),
+    notes,
     condition,
     price: Number(String(r.price ?? "").replace(/[^0-9.]/g, "")) || 0,
     photos: photoList(tag, r.photos),
@@ -187,7 +191,7 @@ export function matches(c: Club, category: string, query: string) {
   if (!query) return true;
   // The cards say RH/LH, but shoppers may search "left handed" or "lefty", so add the words too.
   const handWords = / LH( |$)/.test(` ${c.specs} `) ? " left handed lefty" : / RH( |$)/.test(` ${c.specs} `) ? " right handed" : "";
-  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category} ${c.type}${c.isNew ? " new" : ""}${handWords}`.toLowerCase();
+  const hay = `${c.tag} ${c.brand} ${c.name} ${c.loft} ${c.details} ${c.category} ${c.type}${c.isNew ? " new" : ""}${handWords} ${c.notes}`.toLowerCase();
   return query.split(/\s+/).every((w) => hay.includes(w));
 }
 

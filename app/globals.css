@@ -1018,6 +1018,16 @@ dialog.dlg::backdrop {
 .dinfo .dt {
   font-size: 15px;
 }
+/* Buyer notes from the sheet: only shown here, in the club's details view. */
+.dnotes {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--y);
+  border-radius: 4px;
+  background: light-dark(#f4f6f2, #182c22);
+  font-size: 14px;
+  line-height: 1.4;
+}
 .drow {
   display: flex;
   align-items: center;

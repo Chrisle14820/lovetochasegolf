@@ -56,7 +56,6 @@ export default function ClubCard({ club: c, picked, onOpen, onToggle }: Props) {
           <span className={`badge${mint ? " mint" : ""}`}>{c.condition}</span>
         )}
         {!soon && <span className="pr">{money(c.price)}</span>}
-        <span className="card-note">Local pickup/dropoff in Arlington, TX</span>
       </div>
 
       <button

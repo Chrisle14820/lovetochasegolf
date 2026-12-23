@@ -59,7 +59,11 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
         if (e.key === "ArrowRight") step(1);
       }}
     >
-      <button className="x" aria-label="Close" onClick={() => dlg.current?.close()}>
+      <button
+        className="x"
+        aria-label="Close"
+        onClick={() => dlg.current?.close()}
+      >
         ×
       </button>
       <div className="carw">
@@ -67,16 +71,31 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
           {photos.length ? (
             photos.map((u, i) => (
               // eslint-disable-next-line @next/next/no-img-element -- static export
-              <img key={u} src={u} alt={`${club?.name} photo ${i + 1}`} loading={i ? "lazy" : "eager"} />
+              <img
+                key={u}
+                src={u}
+                alt={`${club?.name} photo ${i + 1}`}
+                loading={i ? "lazy" : "eager"}
+              />
             ))
           ) : (
             <div className="none">Club coming soon</div>
           )}
         </div>
-        <button className="nav p" aria-label="Previous photo" hidden={!many} onClick={() => step(-1)}>
+        <button
+          className="nav p"
+          aria-label="Previous photo"
+          hidden={!many}
+          onClick={() => step(-1)}
+        >
           ‹
         </button>
-        <button className="nav n" aria-label="Next photo" hidden={!many} onClick={() => step(1)}>
+        <button
+          className="nav n"
+          aria-label="Next photo"
+          hidden={!many}
+          onClick={() => step(1)}
+        >
           ›
         </button>
         <span className="cnt" hidden={!many}>
@@ -85,8 +104,10 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
       </div>
       {club && (
         <div className="dinfo">
-          <span className="tag">{club.tag}</span>
-          {club.isNew && <span className="new-badge dlg-new">New</span>}
+          <div>
+            <span className="tag">{club.tag}</span>
+            {club.isNew && <span className="new-badge dlg-new">New</span>}
+          </div>
           <h3>{club.name}</h3>
           <div className="dt">{detailLine(club)}</div>
           {club.notes && <p className="dnotes">{club.notes}</p>}
@@ -94,11 +115,18 @@ export default function ClubDialog({ club, picked, onToggle, onClose }: Props) {
             {!comingSoon(club) && (
               <div className="dprice">
                 <span className="pr">{money(club.price)}</span>
-                <span className="dnote">Local pickup/dropoff in Arlington, TX</span>
               </div>
             )}
-            <button className="btn y" disabled={comingSoon(club)} onClick={() => onToggle(club.tag)}>
-              {comingSoon(club) ? "Coming soon" : picked ? "✓ In my picks" : "Add to my picks"}
+            <button
+              className="btn y"
+              disabled={comingSoon(club)}
+              onClick={() => onToggle(club.tag)}
+            >
+              {comingSoon(club)
+                ? "Coming soon"
+                : picked
+                  ? "✓ In my picks"
+                  : "Add to my picks"}
             </button>
           </div>
         </div>

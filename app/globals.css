@@ -607,7 +607,7 @@ main {
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 4px;
 }
 .card-price .pr {
@@ -661,9 +661,6 @@ main {
   }
   .card-model {
     font-size: 18px;
-  }
-  .card-price {
-    align-items: center;
   }
   .card-price .pr {
     font-size: 22px;
@@ -1074,5 +1071,61 @@ dialog.dlg::backdrop {
     width: 36px;
     height: 36px;
     font-size: 18px;
+  }
+}
+/* Wider screens (tablets, laptops, phones turned sideways): photo on the left, details on the right.
+   --h is the dialog's height: as tall as the screen allows, but short enough that the 3:4 photo
+   plus the details column still fit across. */
+@media (min-width: 641px) {
+  dialog.dlg {
+    --info: clamp(300px, 32vw, 380px);
+    --h: min(680px, 100dvh - 40px, (100vw - 40px - var(--info)) * 4 / 3);
+    width: fit-content;
+    max-width: calc(100vw - 40px);
+    height: var(--h);
+    overflow: hidden;
+  }
+  dialog.dlg[open] {
+    display: grid;
+    grid-template-columns: calc(var(--h) * 0.75) var(--info);
+  }
+  .dlg .carw,
+  .dlg .car {
+    height: 100%;
+  }
+  .dlg .car img {
+    height: 100%;
+    max-height: none;
+  }
+  .dlg .car .none {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  .dlg .dinfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 22px 22px;
+  }
+  .dlg .x {
+    background: transparent;
+    color: var(--ink);
+  }
+  .dlg .x:hover {
+    background: light-dark(#eef1ec, #1e3328);
+  }
+  .dlg .drow {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    /* margin-top: auto; */
+    padding-top: 18px;
+  }
+  .dlg .drow .btn {
+    height: 50px;
+    font-size: 16px;
   }
 }

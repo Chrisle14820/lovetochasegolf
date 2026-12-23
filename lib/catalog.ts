@@ -165,7 +165,8 @@ export function toClub(r: CatalogRow): Club {
     name,
     isNew,
     loft,
-    details: [vintage ? type : "", flex, hand, condition].filter(Boolean).join(" · "),
+    // Same order as the card specs (dexterity, degrees, flex), then condition.
+    details: [vintage ? type : "", hand, loft, flex, condition].filter(Boolean).join(" · "),
     ...splitName(name),
     specs: [vintage ? type : "", hand, loft, flex].filter(Boolean).join(" • "),
     notes,
@@ -198,7 +199,7 @@ export function matches(c: Club, category: string, query: string) {
 /** A club with no photos yet is listed as coming soon: no price shown and it can't be added to picks. */
 export const comingSoon = (c: Club) => c.photos.length === 0;
 
-export const detailLine = (c: Club) => [c.loft, c.details].filter(Boolean).join(" · ");
+export const detailLine = (c: Club) => c.details;
 
 export function pickMessage(items: Club[]) {
   const total = items.reduce((a, c) => a + c.price, 0);
